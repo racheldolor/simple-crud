@@ -1,5 +1,5 @@
 import './App.css';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Axios from 'axios';
 
 function App() {
@@ -9,7 +9,18 @@ function App() {
   const [position, setPosition] = useState("");
   const [wage, setWage] = useState(0);
 
+  const [editingId, setEditingId] = useState(null);
+  const [editName, setEditName] = useState("");
+  const [editAge, setEditAge] = useState(0);
+  const [editCountry, setEditCountry] = useState("");
+  const [editPosition, setEditPosition] = useState("");
+  const [editWage, setEditWage] = useState(0);
+
   const [employeeList, setEmployeeList] = useState([]);
+
+  useEffect(() => {
+    getEmployees();
+  }, []);
 
   const addEmployee = () => {
     Axios.post('http://localhost:3001/create', {
@@ -19,14 +30,7 @@ function App() {
       position: position,
       wage: wage
     }).then(() => {
-      setEmployeeList([
-        ...employeeList, {
-        name: name,
-        age: age,
-        country: country,
-        position: position,
-        wage: wage
-      }]);
+      getEmployees();
     });
   };
 
@@ -36,53 +40,187 @@ function App() {
     });
   };
 
+  const enableEditMode = (employee) => {
+    setEditingId(employee.id);
+    setEditName(employee.name);
+    setEditAge(employee.age);
+    setEditCountry(employee.country);
+    setEditPosition(employee.position);
+    setEditWage(employee.wage);
+  };
+
+  const updateEmployee = (id) => {
+    Axios.put('http://localhost:3001/update', {
+      id: id,
+      name: editName,
+      age: editAge,
+      country: editCountry,
+      position: editPosition,
+      wage: editWage
+    }).then(() => {
+      setEditingId(null);
+      getEmployees();
+    });
+  };
+
+  const deleteEmployee = (id) => {
+    Axios.delete(`http://localhost:3001/delete/${id}`).then(() => {
+      getEmployees();
+    });
+  };
+
   return (
     <div className="App">
+      <h1>Simple CRUD (Create, Read, Update, Delete) by Rachel</h1>
+      
       <div className="information">
-        <label>Name: </label>
-        <input type="text"
+        <input 
+          type="text" 
+          placeholder="Name"
           onChange={(event) => {
             setName(event.target.value)
           }}
         />
-        <label>Age: </label>
-        <input type="number"
+        <input 
+          type="number" 
+          placeholder="Age"
           onChange={(event) => {
             setAge(event.target.value)
           }}
         />
-        <label>Country: </label>
-        <input type="text"
+        <input 
+          type="text" 
+          placeholder="Country"
           onChange={(event) => {
             setCountry(event.target.value)
           }}
         />
-        <label>Position: </label>
-        <input type="text"
+        <input 
+          type="text" 
+          placeholder="Position"
           onChange={(event) => {
             setPosition(event.target.value)
           }}
         />
-        <label>Wage (year): </label>
-        <input type="number"
+        <input 
+          type="number" 
+          placeholder="Wage (year)"
           onChange={(event) => {
             setWage(event.target.value)
           }}
         />
         <button onClick={addEmployee}>Add Employee</button>
       </div>
-      <div className='employees'>
-        <button onClick={getEmployees}>Show Employees</button>
 
-        {employeeList.map((val) => {
-          return <div className='employee' key={val.id}>
-            <h3>Name: {val.name}</h3>
-            <h3>Age: {val.age}</h3>
-            <h3>Country: {val.country}</h3>
-            <h3>Position: {val.position}</h3>
-            <h3>Wage: {val.wage}</h3>
-          </div>;
-        })}
+      <div className='employees'>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Age</th>
+              <th>Country</th>
+              <th>Position</th>
+              <th>Wage</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {employeeList.map((val) => {
+              const isEditing = editingId === val.id;
+              return (
+                <tr key={val.id} className={isEditing ? 'editing-row' : ''}>
+                  <td>{val.id}</td>
+                  <td>
+                    {isEditing ? (
+                      <input 
+                        type="text" 
+                        value={editName}
+                        className="edit-input"
+                        onChange={(e) => setEditName(e.target.value)}
+                      />
+                    ) : (
+                      val.name
+                    )}
+                  </td>
+                  <td>
+                    {isEditing ? (
+                      <input 
+                        type="number" 
+                        value={editAge}
+                        className="edit-input"
+                        onChange={(e) => setEditAge(e.target.value)}
+                      />
+                    ) : (
+                      val.age
+                    )}
+                  </td>
+                  <td>
+                    {isEditing ? (
+                      <input 
+                        type="text" 
+                        value={editCountry}
+                        className="edit-input"
+                        onChange={(e) => setEditCountry(e.target.value)}
+                      />
+                    ) : (
+                      val.country
+                    )}
+                  </td>
+                  <td>
+                    {isEditing ? (
+                      <input 
+                        type="text" 
+                        value={editPosition}
+                        className="edit-input"
+                        onChange={(e) => setEditPosition(e.target.value)}
+                      />
+                    ) : (
+                      val.position
+                    )}
+                  </td>
+                  <td>
+                    {isEditing ? (
+                      <input 
+                        type="number" 
+                        value={editWage}
+                        className="edit-input"
+                        onChange={(e) => setEditWage(e.target.value)}
+                      />
+                    ) : (
+                      val.wage
+                    )}
+                  </td>
+                  <td>
+                    <div className="action-buttons">
+                      {isEditing ? (
+                        <button 
+                          className="update-btn"
+                          onClick={() => updateEmployee(val.id)}
+                        >
+                          Update
+                        </button>
+                      ) : (
+                        <button 
+                          className="edit-btn"
+                          onClick={() => enableEditMode(val)}
+                        >
+                          Edit
+                        </button>
+                      )}
+                      <button 
+                        className="delete-btn"
+                        onClick={() => deleteEmployee(val.id)}
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </div>
     </div>
   );
