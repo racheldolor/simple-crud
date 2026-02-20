@@ -17,9 +17,13 @@ function App() {
   const [editWage, setEditWage] = useState(0);
 
   const [employeeList, setEmployeeList] = useState([]);
+  const [archivedList, setArchivedList] = useState([]);
+  const [showEmployees, setShowEmployees] = useState(true);
+  const [showArchives, setShowArchives] = useState(false);
 
   useEffect(() => {
     getEmployees();
+    getArchived();
   }, []);
 
   const addEmployee = () => {
@@ -37,6 +41,12 @@ function App() {
   const getEmployees = () => {
     Axios.get('http://localhost:3001/employees').then((response) => {
       setEmployeeList(response.data);
+    });
+  };
+
+  const getArchived = () => {
+    Axios.get('http://localhost:3001/archived').then((response) => {
+      setArchivedList(response.data);
     });
   };
 
@@ -63,9 +73,23 @@ function App() {
     });
   };
 
+  const archiveEmployee = (id) => {
+    Axios.put(`http://localhost:3001/archive/${id}`).then(() => {
+      getEmployees();
+      getArchived();
+    });
+  };
+
+  const restoreEmployee = (id) => {
+    Axios.put(`http://localhost:3001/restore/${id}`).then(() => {
+      getEmployees();
+      getArchived();
+    });
+  };
+
   const deleteEmployee = (id) => {
     Axios.delete(`http://localhost:3001/delete/${id}`).then(() => {
-      getEmployees();
+      getArchived();
     });
   };
 
@@ -112,21 +136,35 @@ function App() {
         <button onClick={addEmployee}>Add Employee</button>
       </div>
 
-      <div className='employees'>
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Name</th>
-              <th>Age</th>
-              <th>Country</th>
-              <th>Position</th>
-              <th>Wage</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            {employeeList.map((val) => {
+      <div className='employees-section'>
+        <button className='toggle-employees-btn' onClick={() => setShowEmployees(!showEmployees)}>
+          {showEmployees ? 'Hide Employees' : 'Show Employees'} ({employeeList.length})
+        </button>
+
+        {showEmployees && (
+          <div className='employees'>
+            <h2>Active Employees</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Age</th>
+                  <th>Country</th>
+                  <th>Position</th>
+                  <th>Wage</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {employeeList.length === 0 ? (
+                  <tr>
+                    <td colSpan="7" style={{textAlign: 'center', padding: '20px', color: '#666'}}>
+                      No employees found
+                    </td>
+                  </tr>
+                ) : (
+                  employeeList.map((val) => {
               const isEditing = editingId === val.id;
               return (
                 <tr key={val.id} className={isEditing ? 'editing-row' : ''}>
@@ -210,17 +248,83 @@ function App() {
                       )}
                       <button 
                         className="delete-btn"
-                        onClick={() => deleteEmployee(val.id)}
+                        onClick={() => archiveEmployee(val.id)}
                       >
-                        Delete
+                        Archive
                       </button>
                     </div>
                   </td>
                 </tr>
               );
-            })}
-          </tbody>
-        </table>
+                  })
+                )}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+
+      <div className='archives-section'>
+        <button className='toggle-archives-btn' onClick={() => setShowArchives(!showArchives)}>
+          {showArchives ? 'Hide Archives' : 'Show Archives'} ({archivedList.length})
+        </button>
+
+        {showArchives && (
+          <div className='archives'>
+            <h2>Archived Employees</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Age</th>
+                  <th>Country</th>
+                  <th>Position</th>
+                  <th>Wage</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {archivedList.length === 0 ? (
+                  <tr>
+                    <td colSpan="7" style={{textAlign: 'center', padding: '20px', color: '#666'}}>
+                      No archived employees
+                    </td>
+                  </tr>
+                ) : (
+                  archivedList.map((val) => {
+                    return (
+                      <tr key={val.id} className='archived-row'>
+                        <td>{val.id}</td>
+                        <td>{val.name}</td>
+                        <td>{val.age}</td>
+                        <td>{val.country}</td>
+                        <td>{val.position}</td>
+                        <td>{val.wage}</td>
+                        <td>
+                          <div className="action-buttons">
+                            <button 
+                              className="restore-btn"
+                              onClick={() => restoreEmployee(val.id)}
+                            >
+                              Restore
+                            </button>
+                            <button 
+                              className="permanent-delete-btn"
+                              onClick={() => deleteEmployee(val.id)}
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })
+                )}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
     </div>
   );

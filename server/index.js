@@ -34,7 +34,17 @@ app.post('/create', (req, res) => {
 });
 
 app.get('/employees', (req, res) => {
-    db.query('SELECT * FROM employees', (err, result) => {
+    db.query('SELECT * FROM employees WHERE archived = 0 OR archived IS NULL', (err, result) => {
+        if (err) {
+            console.log(err);
+        } else {
+            res.send(result);
+        }
+    });
+});
+
+app.get('/archived', (req, res) => {
+    db.query('SELECT * FROM employees WHERE archived = 1', (err, result) => {
         if (err) {
             console.log(err);
         } else {
@@ -60,6 +70,28 @@ app.put('/update', (req, res) => {
             }
         }
     );
+});
+
+app.put('/archive/:id', (req, res) => {
+    const id = req.params.id;
+    db.query('UPDATE employees SET archived = 1 WHERE id = ?', [id], (err, result) => {
+        if (err) {
+            console.log(err);
+        } else {
+            res.send(result);
+        }
+    });
+});
+
+app.put('/restore/:id', (req, res) => {
+    const id = req.params.id;
+    db.query('UPDATE employees SET archived = 0 WHERE id = ?', [id], (err, result) => {
+        if (err) {
+            console.log(err);
+        } else {
+            res.send(result);
+        }
+    });
 });
 
 app.delete('/delete/:id', (req, res) => {

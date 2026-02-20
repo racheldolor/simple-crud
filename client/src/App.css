@@ -5,7 +5,7 @@
 }
 
 body {
-  background: linear-gradient(135deg, #5F8D93 0%, #8E7B86 100%);
+  background: linear-gradient(135deg, #A7A367 0%, #C07A6C 100%);
   font-family: Arial, sans-serif;
 }
 
@@ -18,7 +18,7 @@ body {
 }
 
 h1 {
-  color: #2d3e40;
+  color: white;
   font-size: 24px;
   margin-bottom: 20px;
   text-align: center;
@@ -34,7 +34,7 @@ h1 {
   width: 90%;
   max-width: 1200px;
   text-align: center;
-  border-top: 3px solid #5F8D93;
+  border-top: 3px solid #A7A367;
 }
 
 .information input {
@@ -43,14 +43,14 @@ h1 {
   font-size: 14px;
   padding: 5px 10px;
   margin: 5px;
-  border: 2px solid #8E7B86;
+  border: 2px solid #C07A6C;
   border-radius: 4px;
   transition: border-color 0.3s;
 }
 
 .information input:focus {
   outline: none;
-  border-color: #5F8D93;
+  border-color: #A7A367;
 }
 
 .information button {
@@ -58,7 +58,7 @@ h1 {
   height: 35px;
   padding: 0 20px;
   margin-top: 13px;
-  background-color: #5F8D93;
+  background-color: #A7A367;
   color: white;
   border: none;
   border-radius: 4px;
@@ -68,17 +68,47 @@ h1 {
 
 .information button:hover {
   cursor: pointer;
-  background-color: #4a7179;
+  background-color: #8f8c59;
+}
+
+.employees-section {
+  width: 90%;
+  max-width: 1200px;
+  margin-bottom: 30px;
+}
+
+.toggle-employees-btn {
+  width: 100%;
+  padding: 15px;
+  background-color: #A7A367;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.toggle-employees-btn:hover {
+  background-color: #8f8c59;
 }
 
 .employees {
-  width: 90%;
-  max-width: 1200px;
   background: rgba(255, 255, 255, 0.95);
   padding: 20px;
   border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-  border-top: 3px solid #6B5567;
+  border-top: 3px solid #A7A367;
+  margin-top: 15px;
+}
+
+.employees h2 {
+  color: #A7A367;
+  font-size: 20px;
+  margin-bottom: 15px;
+  text-align: center;
 }
 
 table {
@@ -88,13 +118,13 @@ table {
 }
 
 thead {
-  background: linear-gradient(135deg, #5F8D93 0%, #8E7B86 100%);
+  background: linear-gradient(135deg, #A7A367 0%, #C07A6C 100%);
 }
 
 th {
   padding: 12px;
   text-align: left;
-  border-bottom: 2px solid #6B5567;
+  border-bottom: 2px solid #A7A367;
   color: white;
   font-weight: 600;
   font-size: 14px;
@@ -116,18 +146,18 @@ td:last-child {
 }
 
 .editing-row {
-  background-color: #f0e5eb !important;
-  border-left: 3px solid #9B5863;
+  background-color: #fef5ed !important;
+  border-left: 3px solid #ECC4B4;
 }
 
 .editing-row:hover {
-  background-color: #f0e5eb !important;
+  background-color: #fef5ed !important;
 }
 
 .edit-input {
   width: 100%;
   padding: 6px;
-  border: 2px solid #9B5863;
+  border: 2px solid #ECC4B4;
   border-radius: 4px;
   font-size: 13px;
   box-sizing: border-box;
@@ -135,7 +165,7 @@ td:last-child {
 
 .edit-input:focus {
   outline: none;
-  border-color: #6B5567;
+  border-color: #C07A6C;
   background-color: #fff;
 }
 
@@ -150,14 +180,14 @@ td:last-child {
   width: 100px;
   height: 30px;
   padding: 5px;
-  border: 1px solid #8E7B86;
+  border: 1px solid #C07A6C;
   border-radius: 4px;
   font-size: 12px;
 }
 
 .edit-btn {
   padding: 6px 12px;
-  background-color: #8E7B86;
+  background-color: #C07A6C;
   color: white;
   border: none;
   border-radius: 4px;
@@ -168,12 +198,12 @@ td:last-child {
 }
 
 .edit-btn:hover {
-  background-color: #6B5567;
+  background-color: #a8655a;
 }
 
 .update-btn {
   padding: 6px 12px;
-  background-color: #9B5863;
+  background-color: #ECC4B4;
   color: white;
   border: none;
   border-radius: 4px;
@@ -184,12 +214,12 @@ td:last-child {
 }
 
 .update-btn:hover {
-  background-color: #854952;
+  background-color: #e0ad9b;
 }
 
 .delete-btn {
   padding: 6px 12px;
-  background-color: #A13E4D;
+  background-color: #C07A6C;
   color: white;
   border: none;
   border-radius: 4px;
@@ -200,5 +230,90 @@ td:last-child {
 }
 
 .delete-btn:hover {
-  background-color: #8a3542;
+  background-color: #a8655a;
+}
+
+.archives-section {
+  width: 90%;
+  max-width: 1200px;
+}
+
+.toggle-archives-btn {
+  width: 100%;
+  padding: 15px;
+  background-color: #C07A6C;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.toggle-archives-btn:hover {
+  background-color: #a8655a;
+}
+
+.archives {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  border-top: 3px solid #ECC4B4;
+  margin-top: 15px;
+}
+
+.archives h2 {
+  color: #C07A6C;
+  font-size: 20px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.archived-row {
+  opacity: 0.8;
+  background-color: #f9f6f8;
+}
+
+.archived-row:hover {
+  background-color: #f0e5eb;
+  opacity: 1;
+}
+
+tbody tr:hover {
+  background-color: #f5eff3;
+}
+
+.restore-btn {
+  padding: 6px 12px;
+  background-color: #A7A367;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  height: 30px;
+  transition: background-color 0.3s;
+}
+
+.restore-btn:hover {
+  background-color: #8f8c59;
+}
+
+.permanent-delete-btn {
+  padding: 6px 12px;
+  background-color: #C07A6C;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  height: 30px;
+  transition: background-color 0.3s;
+}
+
+.permanent-delete-btn:hover {
+  background-color: #a8655a;
 }
